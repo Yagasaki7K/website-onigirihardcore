@@ -12,29 +12,29 @@
     "dependencies": {
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
-        "@mui/material": "^5.18.0",
-        "@vercel/analytics": "^1.6.1",
-        "babel-loader": "^9.2.1",
+        "@mui/material": "^9.6.0",
+        "@vercel/analytics": "^2.0.1",
+        "babel-loader": "^10.1.1",
         "dayjs": "^1.11.23",
-        "dotenv": "^16.6.1",
-        "framer-motion": "^11.18.2",
+        "dotenv": "^18.0.10",
+        "framer-motion": "^15.0.1",
         "gray-matter": "^4.0.3",
         "keen-slider": "^6.8.6",
-        "marked": "^12.0.2",
+        "marked": "^18.4.0",
         "next": "^16.5.0",
-        "next-seo": "^6.8.0",
+        "next-seo": "^7.3.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "sonner": "^1.7.4",
+        "sonner": "^2.0.8",
         "styled-components": "^6.7.0"
     },
     "devDependencies": {
-        "@types/node": "^24.19.4",
+        "@types/node": "^26.6.11",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
-        "eslint": "^9.39.5",
+        "eslint": "^10.16.0",
         "eslint-config-next": "^16.5.0",
         "eslint-plugin-react": "^7.37.5",
-        "typescript": "^5.9.3"
+        "typescript": "^7.0.2"
     }
 }
