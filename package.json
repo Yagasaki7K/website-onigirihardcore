@@ -35,6 +35,6 @@
         "eslint": "^10.17.0",
         "eslint-config-next": "^16.5.3",
         "eslint-plugin-react": "^7.37.5",
-        "typescript": "^7.0.2"
+        "typescript": "^7.1.2"
     }
 }
