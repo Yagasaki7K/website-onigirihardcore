@@ -49,6 +49,21 @@ a {
     text-decoration: none;
 }
 
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+li,
+span {
+    overflow-wrap: break-word;
+}
+
 * {
     box-sizing: border-box;
     font-family: "Poppins", sans-serif;

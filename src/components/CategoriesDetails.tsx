@@ -3,14 +3,16 @@ import styled from 'styled-components'
 const CategoriesDetails = styled.div`
 
     width: 100%;
-    max-width: min(1400px, 96vw);
+    max-width: min(1400px, 100%);
+    margin: 0 auto;
+    align-items: flex-start;
 
     display: flex;
     align-items: center;
     row-gap: 20px;
     column-gap: 20px;
 
-    @media (max-width: 655px){
+    @media (max-width: 900px){
         flex-direction: column;
     }
 
@@ -33,8 +35,8 @@ const CategoriesDetails = styled.div`
     }
 
     .firstCategories, .secondCategories, .thirdCategories {
-        flex-grow: 1;
-
+        flex: 1 1 0;
+        min-width: 0;
         width: 100%;
         display: flex;
         flex-direction: column;
@@ -49,7 +51,8 @@ const CategoriesDetails = styled.div`
 
         img {
             width: 100%;
-            height: 22rem;
+            height: clamp(14rem, 28vw, 22rem);
+            display: block;
             object-fit: cover;
             transition: 0.5s all ease-in-out;
 
@@ -134,6 +137,8 @@ const CategoriesDetails = styled.div`
                 img {
                     width: 4.063rem;
                     height: 4.063rem;
+                    flex-shrink: 0;
+                    object-fit: cover;
                 }
 
                 a > span {
@@ -143,6 +148,7 @@ const CategoriesDetails = styled.div`
                 }
 
                 .post-side {
+                    min-width: 0;
                     display: flex;
                     flex-direction: column;
                     gap: 10px;

@@ -17,11 +17,11 @@ const FooterDetails = styled.div`
         .content {
             flex: 1 1 180px;
             margin: 0 1vw;
-            min-width: 180px;
+            min-width: min(180px, 100%);
             max-width: 300px;
 
             .image {
-                margin-top: 3rem;
+                margin-top: clamp(0.5rem, 4vw, 3rem);
                 width: 100%;
                 display: flex;
                 justify-content: center;
@@ -119,7 +119,7 @@ const FooterDetails = styled.div`
             }
 
             @media (max-width: 820px) {
-                flex: 1 1 120px;
+                flex: 1 1 160px;
             }
 
             @media (max-width: 768px) {

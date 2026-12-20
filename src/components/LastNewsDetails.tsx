@@ -2,7 +2,8 @@ import styled from 'styled-components'
 
 const LastNewsDetails = styled.div`
     width: 100%;
-    max-width: min(1400px, 96vw);
+    max-width: min(1400px, 100%);
+    margin: 0 auto;
     display: flex;
 
     .container {
@@ -45,7 +46,11 @@ const LastNewsDetails = styled.div`
 
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: clamp(1rem, 3vw, 30px);
+
+            @media (max-width: 560px) {
+                align-items: flex-start;
+            }
 
             padding: 20px 0px;
 
@@ -60,7 +65,11 @@ const LastNewsDetails = styled.div`
             }
 
             .leftContent {
+                flex: 0 1 290px;
+                min-width: 0;
+
                 img {
+                    display: block;
                     width: 290px;
                     height: 150px;
                     overflow: hidden;
@@ -73,7 +82,7 @@ const LastNewsDetails = styled.div`
                     }
 
                     @media (max-width: 470px){
-                        width: 150px;
+                        width: min(150px, 38vw);
                         height: 100px;
                     }
                 }
@@ -89,14 +98,15 @@ const LastNewsDetails = styled.div`
                     }
 
                     @media (max-width: 470px){
-                        width: 150px !important;
+                        width: min(150px, 38vw) !important;
                         height: 100px !important;
                     }
                 }
             }
 
             .rightContent {
-                width: 70%;
+                flex: 1 1 auto;
+                min-width: 0;
 
                 h1 {
                     font-size: 1.5rem;
@@ -114,18 +124,17 @@ const LastNewsDetails = styled.div`
                     }
 
                     @media (max-width: 835px) {
-                        width: 25rem;
                         font-size: 1rem;
                     }
 
                     @media (max-width: 670px){
-                        width: 100%;
                         font-size: 0.85rem;
                     }
                 }
 
                 .categories {
                     display: flex;
+                    flex-wrap: wrap;
                     gap: 10px;
                     align-items: center;
                     margin-top: 0.5rem;

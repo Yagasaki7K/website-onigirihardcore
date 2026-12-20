@@ -8,20 +8,20 @@ export const HeaderDetails = styled.div`
         background: var(--background);
         padding: 1rem 0rem;
 
-        img, .uwu {
-            width: 40rem;
+        padding: 1rem;
 
-            @media (max-width: 1024px) {
-                width: 30rem;
-            }
+        img, .uwu {
+            width: min(40rem, 92vw);
+            height: auto;
+            display: block;
+            margin: 0 auto;
         }
 
         a > span {
-            width: 40rem !important;
-
-            @media (max-width: 1024px) {
-                width: 30rem !important;
-            }
+            width: min(40rem, 92vw) !important;
+            height: auto !important;
+            display: block;
+            margin: 0 auto;
         }
     }
 
@@ -29,8 +29,9 @@ export const HeaderDetails = styled.div`
         background: var(--blue);
         display: flex;
         justify-content: center;
-        height: 3rem;
+        min-height: 3rem;
         width: 100%;
+        padding: 0 1rem;
 
         @media (max-width: 600px) {
             height: 5rem;
@@ -47,13 +48,11 @@ export const HeaderDetails = styled.div`
             padding: 0;
             margin: 0;
 
-            @media (max-width: 1366px) {
-                margin-left: 3rem;
-            }
-
             #item-menu {
                 display: flex;
-                gap: 30px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: clamp(0.75rem, 3vw, 30px);
 
                 li {
                     border-bottom: 1px solid transparent;
@@ -69,13 +68,8 @@ export const HeaderDetails = styled.div`
             }
 
             @media (max-width: 768px) {
-                margin-left: 1rem;
-                margin-top: 0.5rem;
-                height: 2rem;
-
-                a {
-                    margin-right: 1rem;
-                }
+                margin: 0;
+                min-height: 2rem;
 
                 .burguer {
                     display: none;
@@ -127,7 +121,8 @@ export const HeaderMobile = styled.div`
     display: flex;
     align-items: center;
 
-    position: fixed;
+    position: sticky;
+    top: 0;
     z-index: 100;
 
     background: var(--background);
@@ -168,7 +163,7 @@ export const HeaderMobile = styled.div`
         position: absolute;
 
         left: 0;
-        top: 50px;
+        top: 70px;
         z-index: 999;
 
 

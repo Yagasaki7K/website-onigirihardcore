@@ -15,11 +15,7 @@ const SlideDetails = styled.div`
     .keen-slider {
         width: 100%;
         margin: 0 auto;
-        height: clamp(24rem, 60vw, 40rem);
-
-        @media (max-width: 1366px) {
-            height: 30rem;
-        }
+        height: clamp(22rem, 55vw, 40rem);
 
         a {
             text-decoration: none;
@@ -27,7 +23,8 @@ const SlideDetails = styled.div`
 
         img {
             width: 100%;
-            height: clamp(24rem, 60vw, 40rem);
+            height: clamp(22rem, 55vw, 40rem);
+            display: block;
             object-fit: cover;
             filter: brightness(50%);
         }
@@ -37,7 +34,7 @@ const SlideDetails = styled.div`
 
             > a > span {
                 width: 100% !important;
-                height: clamp(24rem, 60vw, 40rem) !important;
+                height: clamp(22rem, 55vw, 40rem) !important;
                 display: block;
             }
 
@@ -49,35 +46,24 @@ const SlideDetails = styled.div`
                 text-transform: initial;
                 line-height: 40px;
                 text-align: left;
-                width: clamp(20rem, 70vw, 60rem);
-
-                @media (max-width: 1366px) {
-                    width: 80%;
-                }
+                width: min(60rem, calc(100vw - 2rem));
+                box-sizing: border-box;
 
                 @media (max-width: 500px) {
-                    width: 90%;
-                    transform: translate(-50%, -20%) scale(0.95);
-                    left: 50%;
-                    top: 20%;
-                }
-
-                @media (max-width: 375px) {
-                    left: -2%;
-                    width: 75%;
-                }
-
-                @media (max-width: 320px) {
-                    left: -10%;
+                    top: 50%;
+                    line-height: 1.35;
                 }
 
                 .slide-tag {
                     color: var(--white);
 
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 0.35rem;
+
                     @media (max-width: 500px) {
                         font-size: 0.8em;
-                        width: 300px;
-                        margin-top: 50px;
                     }
 
                     .latest {
@@ -99,7 +85,7 @@ const SlideDetails = styled.div`
                     .games,
                     .development {
                         padding: 2.6px 10px;
-                        margin: 0 -10px;
+                        margin: 0;
                     }
 
                     @media (max-width: 768px) {
@@ -155,10 +141,6 @@ const SlideDetails = styled.div`
                         }
                     }
 
-                    @media (max-width: 320px) {
-                        font-size: 0.8em;
-                        transform: scale(0.8);
-                    }
                 }
 
                 h1 {
@@ -174,14 +156,9 @@ const SlideDetails = styled.div`
                         color: var(--white);
                     }
 
-                    @media (max-width: 500px) {
-                        font-size: 1.8em;
-                        line-height: 40px;
-                    }
-
-                    @media (max-width: 320px) {
-                        font-size: 1.5em;
-                        transform: scale(0.8);
+                    @media (max-width: 768px) {
+                        font-size: clamp(1.6rem, 7vw, 2.4rem);
+                        line-height: 1.2;
                     }
                 }
 
@@ -198,9 +175,9 @@ const SlideDetails = styled.div`
                     overflow: hidden;
                     text-overflow: ellipsis;
 
-                    @media (max-width: 320px) {
-                        font-size: 1.5em;
-                        transform: scale(0.8);
+                    @media (max-width: 500px) {
+                        font-size: 1rem;
+                        line-height: 1.45;
                     }
 
                     a {

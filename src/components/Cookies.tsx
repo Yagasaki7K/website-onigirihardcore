@@ -8,8 +8,10 @@ const CookieDetails = styled.div`
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 62rem;
-    height: 190px;
+    width: min(62rem, 100vw);
+    min-height: 190px;
+    max-height: 100dvh;
+    overflow-y: auto;
     background: var(--background);
     color: var(--white);
     display: flex;
@@ -59,13 +61,19 @@ const CookieDetails = styled.div`
         display: flex;
         padding-top: 15px;
 
+        align-items: center;
+        gap: clamp(1rem, 3vw, 2rem);
+        width: 100%;
+
         img {
-            width: 100px;
-            margin-right: 2rem;
+            width: clamp(64px, 18vw, 100px);
+            height: auto;
+            flex-shrink: 0;
         }
 
         .title {
-            width: 50rem;
+            flex: 1 1 auto;
+            min-width: 0;
 
             h1 {
                 font-size: 1.2rem;
@@ -79,12 +87,14 @@ const CookieDetails = styled.div`
 
     .buttons {
         display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
         justify-content: center;
         align-items: center;
         margin-bottom: 20px;
 
         button {
-            margin: 0 10px;
+            margin: 0;
             padding: 5px 20px;
             font-size: 1rem;
             font-weight: bold;

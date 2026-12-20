@@ -6,7 +6,8 @@ const TecnologiesDetails = styled.div`
         align-items: center;
 
         width: 100%;
-        max-width: 1200px;
+        max-width: min(1400px, 100%);
+        margin: 0 auto;
 
        .tecnologies {
             display: flex;
@@ -39,10 +40,21 @@ const TecnologiesDetails = styled.div`
             column-gap: 10px;
 
             a {
+                position: relative;
+                display: block;
+                overflow: hidden;
                 text-decoration: none;
                 color: var(--white);
-                flex-grow: 1;
-                flex-basis: 260px;
+                flex: 1 1 260px;
+                max-width: 100%;
+
+                @media (max-width: 600px) {
+                    flex-basis: calc(50% - 5px);
+                }
+
+                @media (max-width: 420px) {
+                    flex-basis: 100%;
+                }
 
                 :hover {
                     color: var(--blue);
@@ -56,18 +68,18 @@ const TecnologiesDetails = styled.div`
                     object-fit: cover;
                     filter: brightness(60%);
 
-                    @media screen and(max-width: 909px){
-                        width: 30rem;
-                    }
+                    display: block;
                 }
 
                 .title {
                     position: absolute;
-                    margin-left: 1.5rem;
-                    margin-top: -7rem;
+                    left: 1rem;
+                    right: 1rem;
+                    bottom: 1rem;
 
                     h1 {
-                        width: 14rem;
+                        width: 100%;
+                        max-width: 14rem;
                         margin-top: 0rem;
                         font-size: 1.2rem;
                         margin-bottom: 0rem;

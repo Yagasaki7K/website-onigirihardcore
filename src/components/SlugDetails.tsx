@@ -10,10 +10,11 @@ const SlugDetails = styled.div`
         height: 30rem;
         object-fit: cover;
 
+        display: block;
+
         @media (max-width: 768px) {
-            object-fit: contain;
-            height: 20rem;
-            margin-bottom: 3%;
+            height: clamp(14rem, 55vw, 20rem);
+            margin-bottom: 1rem;
         }
     }
 
@@ -36,7 +37,7 @@ const SlugDetails = styled.div`
     section {
         margin: 0 auto 5rem auto;
         width: min(1100px, 100%);
-        padding: 0 1.5rem 1rem;
+        padding: 0 clamp(1rem, 4vw, 1.5rem) 1rem;
 
         @media (min-width: 1921px) {
             width: min(70%, 1400px);
@@ -45,9 +46,9 @@ const SlugDetails = styled.div`
         h1 {
             margin-top: -1rem;
             color: var(--blue);
-            font-size: 2rem;
+            font-size: clamp(1.6rem, 5vw, 2rem);
             font-weight: 700;
-            line-height: 35px;
+            line-height: 1.25;
             text-shadow: 1px 1px 2px rgb(0 0 0 / 30%);
         }
 
@@ -81,7 +82,7 @@ const SlugDetails = styled.div`
         }
 
         li {
-            margin-left: -1rem;
+            margin-left: 0;
         }
 
         .date {
@@ -132,8 +133,12 @@ const SlugDetails = styled.div`
                 justify-content: center;
                 margin: 0 auto;
                 width: 100%;
-                max-width: 80%;
-                height: 100%;
+                max-width: min(80%, 60rem);
+                height: auto;
+
+                @media (max-width: 768px) {
+                    max-width: 100%;
+                }
             }
         }
 
@@ -160,12 +165,10 @@ const SlugDetails = styled.div`
             width: 100%;
             max-width: 60rem;
             margin-left: 0rem;
-            height: clamp(20rem, 50vw, 38rem);
+            aspect-ratio: 16 / 9;
+            height: auto;
+            display: block;
             border: none;
-
-            @media (max-width: 768px) {
-                height: 25rem;
-            }
         }
     }
 `
