@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
-import { NextSeo } from 'next-seo'
+import { generateNextSeo } from "next-seo/pages";
+import Head from "next/head";
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter'
@@ -74,31 +75,31 @@ export default function Home({ postData }) {
 
     return (
         <>
-            <NextSeo
-                title='Onigiri Hardcore | Portal de Notícias e Entretenimento'
-                description='Um site nerd com conteúdos nerds'
-                canonical={`https://onigirihardcore.com.br/`}
-                openGraph={{
-                    url: 'https://onigirihardcore.com.br/',
-                    title: 'Onigiri Hardcore | Portal de Notícias e Entretenimento',
-                    description: 'Um site nerd com conteúdos nerds',
-                    images: [
-                        {
-                            url: 'https://i.imgur.com/VoOogmx.png',
-                            width: 460,
-                            height: 460,
-                            alt: 'Onigiri Hardcore | Portal de Notícias e Entretenimento',
-                            type: 'image/png',
-                        }
-                    ],
-                    siteName: 'Onigiri Hardcore',
-                }}
-                twitter={{
-                    handle: '@OnigiriHardcore',
-                    site: '@OnigiriHardcore',
-                    cardType: 'summary_large_image',
-                }}
-            />
+            <Head>{generateNextSeo({
+                title: 'Onigiri Hardcore | Portal de Notícias e Entretenimento',
+                description: 'Um site nerd com conteúdos nerds',
+                canonical: `https://onigirihardcore.com.br/`,
+                openGraph: {
+                                    url: 'https://onigirihardcore.com.br/',
+                                    title: 'Onigiri Hardcore | Portal de Notícias e Entretenimento',
+                                    description: 'Um site nerd com conteúdos nerds',
+                                    images: [
+                                        {
+                                            url: 'https://i.imgur.com/VoOogmx.png',
+                                            width: 460,
+                                            height: 460,
+                                            alt: 'Onigiri Hardcore | Portal de Notícias e Entretenimento',
+                                            type: 'image/png',
+                                        }
+                                    ],
+                                    siteName: 'Onigiri Hardcore',
+                                },
+                twitter: {
+                                    handle: '@OnigiriHardcore',
+                                    site: '@OnigiriHardcore',
+                                    cardType: 'summary_large_image',
+                                }
+            })}</Head>
 
             <Header />
 

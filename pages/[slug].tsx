@@ -8,7 +8,7 @@ import Footer from "../src/components/Footer";
 import SlugDetails from "../src/components/SlugDetails";
 import { toast } from "sonner";
 import Head from "next/head";
-import { NextSeo } from "next-seo";
+import { generateNextSeo } from "next-seo/pages";
 import { marked } from "marked";
 import matter from "gray-matter";
 import formatDate from "../src/utils/formatDate";
@@ -143,31 +143,31 @@ const Post = ({ frontmatter, slug, content }) => {
         <>
             <Header />
             <SlugDetails>
-                <NextSeo
-                    title={frontmatter.title}
-                    description={frontmatter.description}
-                    canonical={`https://onigirihardcore.vercel.app/` + slug}
-                    openGraph={{
-                        url: "https://onigirihardcore.vercel.app/" + slug,
-                        title: frontmatter.title,
-                        description: frontmatter.description,
-                        images: [
-                            {
-                                url: frontmatter.image,
-                                width: 460,
-                                height: 460,
-                                alt: frontmatter.title,
-                                type: "image/png",
-                            },
-                        ],
-                        siteName: "Onigiri Hardcore",
-                    }}
-                    twitter={{
-                        handle: "@Yagasaki7K",
-                        site: "@Yagasaki7K",
-                        cardType: "summary_large_image",
-                    }}
-                />
+                <Head>{generateNextSeo({
+                    title: frontmatter.title,
+                    description: frontmatter.description,
+                    canonical: `https://onigirihardcore.vercel.app/` + slug,
+                    openGraph: {
+                                            url: "https://onigirihardcore.vercel.app/" + slug,
+                                            title: frontmatter.title,
+                                            description: frontmatter.description,
+                                            images: [
+                                                {
+                                                    url: frontmatter.image,
+                                                    width: 460,
+                                                    height: 460,
+                                                    alt: frontmatter.title,
+                                                    type: "image/png",
+                                                },
+                                            ],
+                                            siteName: "Onigiri Hardcore",
+                                        },
+                    twitter: {
+                                            handle: "@Yagasaki7K",
+                                            site: "@Yagasaki7K",
+                                            cardType: "summary_large_image",
+                                        }
+                })}</Head>
 
                 <Head>
                     <title>{frontmatter.title + " | Onigiri Hardcore"}</title>
